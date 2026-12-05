@@ -205,7 +205,6 @@ class Roles(commands.Cog):
                     userId = payload.user_id
                     guildId = payload.guild_id
                     guild = await self.bot.fetch_guild(guildId)
-                    await guild.chunk()
                     Role = guild.get_role(roleId)
                     if Role is not None:
                         Member = await guild.fetch_member(userId)
@@ -226,7 +225,6 @@ class Roles(commands.Cog):
                     userId = payload.user_id
                     guildId = payload.guild_id
                     guild = await self.bot.fetch_guild(guildId)
-                    await guild.chunk()
                     Role = guild.get_role(roleId)
                     if Role is not None:
                         Member = await guild.fetch_member(userId)

@@ -41,7 +41,7 @@ class Anonymous(Modal):
         thread = await self.thread_channel.create_thread(name=f"[{datetime.now().date()}] - [{self.author}]",
                                                            reason="Anonymous public request triggered.")
         await thread.send(embed=embed)
-        user = self.bot.get_user(self.author.id)
+        user = await self.bot.fetch_user(self.author.id)
         await thread.add_user(user)
         await self.delivery_channel.send(content=f"Thread link: {thread.jump_url}", embed=embed)
 
